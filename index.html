@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Merry Christmas, my love</title>
+<title>Merry Christmas, Meri Jaan</title>
 <meta name="claude:search" content="A scroll-animated Christmas love story. As the reader scrolls, snowy hills rise under a rose dusk sky, two trails of footprints meet, a tree grows, and seven ornaments light up with love notes until the star glows and hearts fall. A love letter closes it. Optional music-box Silent Night. Also: Christmas wish, scrollytelling greeting card, romantic e-card.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital@0;1&family=Yeseva+One&display=swap" rel="stylesheet">
@@ -37,6 +37,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #letter{position:relative;background:var(--snow);color:#43102a;padding:clamp(64px,10vw,110px) 20px 96px}
 #letter div{max-width:620px;margin:auto;font-size:21px}
 #letter h2{font-size:clamp(32px,5vw,44px);color:#b3123a}
+#verse{font-style:italic;font-size:1.12em;line-height:1.6;padding-left:1.2em}
 #sign{font:400 30px/1.2 "Yeseva One",Georgia,serif;color:#b3123a}
 @media(min-width:800px),(orientation:landscape) and (max-height:520px){
 #tree{left:70%;width:min(48vw,66svh);margin-left:calc(min(48vw,66svh)/-2)}
@@ -59,10 +60,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <button id="music" aria-pressed="false">Play music</button>
 </div></section>
 <section id="letter"><div>
-<h2 id="dear">My love,</h2>
-<p>Christmas makes everyone stop and count what they have. I counted, and every time I started with you.</p>
-<p>Thank you for your patience with me, for the way you make small things feel like occasions, and for being the person I want to tell first, whatever the news is.</p>
-<p>My wish for you this Christmas is rest when you're tired, warmth when it's cold, and the certainty, on every single day of the coming year, that you are deeply loved. That last part I can take care of myself.</p>
+<h2 id="dear">Meri Jaan,</h2>
+<p>We met by chance. Nobody planned it, nobody warned me. It was one small turn in the road, and there you were.</p>
+<p>Before you, there were monsters in my head, and they knew me by name. They were loudest at night. You stayed beside me in that dark until they had less and less to say. Thank you. I am still looking for a word the size of what I owe you.</p>
+<p>You make my days brighter and warmer, like a lamp left on in a window. Winter still comes. I just don't live in it anymore.</p>
+<p>For the year ahead I have only one wish, and it is to love you</p>
+<p id="verse">every second of the minute,<br>every minute of the hour,<br>every hour, day and night,<br>every week and every month,<br>until the year runs out,<br>and then to begin again.</p>
+<p>Meri jaan means "my life". I have never meant two words more exactly.</p>
+<p>Merry Christmas, my love.</p>
 <p id="sign">Yours, always</p>
 </div></section>
 </main>
@@ -71,20 +76,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 const notes=[
 ["Your laugh","It's my favourite sound in any room. I would act like a fool for hours just to hear it again."],
 ["Quiet days","The days when nothing much happens, and you're in them, are the ones I would keep forever."],
-["Your kindness","You notice people that others walk past. Loving you has made me want to notice them too."],
+["Your warmth","You walk into my day and it turns brighter and warmer. Nobody else does that."],
 ["Hard moments","When things are heavy, you don't have to carry them alone. I'm on your side, always."],
 ["Home","I used to think home was a place. Now it's wherever you happen to be."],
 ["Being myself","You have seen me at my worst and stayed gentle. I have never felt safer with anyone."],
-["Next year","Whatever it brings, I want to meet it holding your hand."]];
+["Next year","I want to spend every second of it loving you."]];
 
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=i=>document.getElementById(i);
 const story=[
 ["On a night like this","I look out at the snow and think about how lucky I got."],
-["Two paths met","Yours and mine. I'm still grateful for every turn that led there."],
+["Two paths met","By chance, yours and mine. I have been grateful to chance ever since."],
 ["And something grew","Slowly at first. Then it was the best part of my life."]];
 const finale=["All of this, because of you","Merry Christmas. There's a letter for you just below."];
 const cap=(c,a)=>`<div class="${c}"><h2>${a[0]}</h2><p>${a[1]}</p></div>`;
-$('caps').innerHTML='<div id="c0"><h1 id="hi">Merry Christmas, my love</h1><p>Scroll slowly. This one is for you.</p></div>'+story.map(a=>cap('',a)).join('')+notes.map(a=>cap('n',a)).join('')+cap('',finale);
+$('caps').innerHTML='<div id="c0"><h1 id="hi">Merry Christmas, Meri Jaan</h1><p>Scroll slowly. This one is for you.</p></div>'+story.map(a=>cap('',a)).join('')+notes.map(a=>cap('n',a)).join('')+cap('',finale);
 
 // A link ending in #Maria greets Maria
 const greet=()=>{const h=location.hash.slice(1);if(!/^[A-Za-z][A-Za-z-]{0,30}$/.test(h))return;
